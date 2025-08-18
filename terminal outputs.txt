@@ -1,0 +1,265 @@
+TC01 – Add Product With Invalid Category Index
+
+Inventory Management System
+1. Search Products by Term
+2. Add Product
+3. Remove Product
+4. Edit Product
+5. Sell Product
+6. Restock Product
+7. Low Stock Report
+8. Inventory Summary
+9. List Products Under a Category
+10. Search Product by ID
+0. Save and Exit
+Enter choice: 2
+
+Enter product ID: PRD100
+Enter product name: Camera
+Enter category index: 11
+Number must be between 0-9. Re-enter input.
+Enter category index: 0
+Enter quantity: 5
+Enter price: 250.0
+Enter reorder_level: 2
+
+TC02 – Add Product With Non-numeric Price
+
+Inventory Management System
+1. Search Products by Term
+2. Add Product
+3. Remove Product
+4. Edit Product
+5. Sell Product
+6. Restock Product
+7. Low Stock Report
+8. Inventory Summary
+9. List Products Under a Category
+10. Search Product by ID
+0. Save and Exit
+Enter choice: 2
+
+Enter product ID: PRD101
+Enter product name: Tripod
+Enter category index: 1 
+Enter quantity: 10
+Enter price: abc
+Not a decimal input. Re-enter input.
+Enter price: 75.5
+Enter reorder_level: 3
+
+TC03 – Sell Product With Insufficient Quantity
+
+Inventory Management System
+1. Search Products by Term
+2. Add Product
+3. Remove Product
+4. Edit Product
+5. Sell Product
+6. Restock Product
+7. Low Stock Report
+8. Inventory Summary
+9. List Products Under a Category
+10. Search Product by ID
+0. Save and Exit
+Enter choice: p002
+
+Invalid input
+
+Inventory Management System
+1. Search Products by Term
+2. Add Product
+3. Remove Product
+4. Edit Product
+5. Sell Product
+6. Restock Product
+7. Low Stock Report
+8. Inventory Summary
+9. List Products Under a Category
+10. Search Product by ID
+0. Save and Exit
+Enter choice: 5
+
+Enter the product's ID: p002
+Enter the amount to sell: 10
+Can't sell, stock under the desired amount.
+Enter the amount to sell: 2
+Smartphone has sold 2 stock; Remaining Stock: 1
+
+TC04 – Sell Exact Available Quantity
+
+Inventory Management System
+1. Search Products by Term
+2. Add Product
+3. Remove Product
+4. Edit Product
+5. Sell Product
+6. Restock Product
+7. Low Stock Report
+8. Inventory Summary
+9. List Products Under a Category
+10. Search Product by ID
+0. Save and Exit
+Enter choice: 5
+
+Enter the product's ID: p001
+Enter the amount to sell: 10
+Laptop has sold 10 stock; Remaining Stock: 0
+
+TC05 – Invalid Restock Input
+
+Inventory Management System
+1. Search Products by Term
+2. Add Product
+3. Remove Product
+4. Edit Product
+5. Sell Product
+6. Restock Product
+7. Low Stock Report
+8. Inventory Summary
+9. List Products Under a Category
+10. Search Product by ID
+0. Save and Exit
+Enter choice: 6
+
+Enter the product's ID: P004
+Enter the amount to restock: -5
+Not a valid number. Re-enter input.
+Enter the amount to restock: 7
+Jeans's quantity is now at 19
+
+TC06 – Restock Non-existent Product
+
+Inventory Management System
+1. Search Products by Term
+2. Add Product
+3. Remove Product
+4. Edit Product
+5. Sell Product
+6. Restock Product
+7. Low Stock Report
+8. Inventory Summary
+9. List Products Under a Category
+10. Search Product by ID
+0. Save and Exit
+Enter choice: 6
+
+Enter the product's ID: PRD999
+No matching ID
+
+TC07 – Remove Existing Product
+
+Inventory Management System
+1. Search Products by Term
+2. Add Product
+3. Remove Product
+4. Edit Product
+5. Sell Product
+6. Restock Product
+7. Low Stock Report
+8. Inventory Summary
+9. List Products Under a Category
+10. Search Product by ID
+0. Save and Exit
+Enter choice: 3
+
+Enter the product's ID: P003
+Product T-Shirt has been removed.
+
+TC08 – Remove Non-existent Product
+
+
+Inventory Management System
+1. Search Products by Term
+2. Add Product
+3. Remove Product
+4. Edit Product
+5. Sell Product
+6. Restock Product
+7. Low Stock Report
+8. Inventory Summary
+9. List Products Under a Category
+10. Search Product by ID
+0. Save and Exit
+Enter choice: 3
+
+Enter the product's ID: PRD404
+No matching ID
+
+TC09 – Search Product by Name
+
+Inventory Management System
+1. Search Products by Term
+2. Add Product
+3. Remove Product
+4. Edit Product
+5. Sell Product
+6. Restock Product
+7. Low Stock Report
+8. Inventory Summary
+9. List Products Under a Category
+10. Search Product by ID
+0. Save and Exit
+Enter choice: 1
+
+Enter Product's Name: Apples
+Found the following:
+- Apples (ID: P007; Category: Grocery; Price: 0.99; Quantity: 50; Restock Level: 20)
+
+TC10 – Search Product by Category
+
+Inventory Management System
+1. Search Products by Term
+2. Add Product
+3. Remove Product
+4. Edit Product
+5. Sell Product
+6. Restock Product
+7. Low Stock Report
+8. Inventory Summary
+9. List Products Under a Category
+10. Search Product by ID
+0. Save and Exit
+Enter choice: 9
+
+Enter the category name: Electronics
+Found the following:
+- Laptop (ID: P001; Category: Electronics; Price: 999.99; Quantity: 10; Restock Level: 5)
+- Smartphone (ID: P002; Category: Electronics; Price: 799.99; Quantity: 3; Restock Level: 5)
+
+TC11 – Low Stock Report - No Alert
+
+Inventory Management System
+1. Search Products by Term
+2. Add Product
+3. Remove Product
+4. Edit Product
+5. Sell Product
+6. Restock Product
+7. Low Stock Report
+8. Inventory Summary
+9. List Products Under a Category
+10. Search Product by ID
+0. Save and Exit
+Enter choice: 7
+
+All items are above restock levels
+
+TC12 – Inventory Summary
+
+Inventory Management System
+1. Search Products by Term
+2. Add Product
+3. Remove Product
+4. Edit Product
+5. Sell Product
+6. Restock Product
+7. Low Stock Report
+8. Inventory Summary
+9. List Products Under a Category
+10. Search Product by ID
+0. Save and Exit
+Enter choice: 8
+
+The number of products listed is 20, and 303 items are in our storage.
+
