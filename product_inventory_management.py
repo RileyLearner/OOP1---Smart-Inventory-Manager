@@ -66,33 +66,232 @@ def print_menu():
 
     print("0. Save and Exit")
 
-####################################################################
+#################################################################### Common Functions
 
-def add_product(products):
-    ''''''
-    pass
+def checkInt(message):
 
-def remove_product(products):
-    ''''''
-    pass
+    while True:
+        num = input(message)
 
-def edit_product(products):
-    ''''''
-    pass
+        if num.isdigit():
 
-def sell_product(products):
-    ''''''
-    pass
+            num = int (num)
+            break
 
-def restock_product(products):
-    ''''''
-    pass
+        else:
+            print("Not a number. Re-enter input.")
 
-def low_stock_report(products):
-    ''''''
-    pass
+    return num
 
-############################################################
+def checkPrice(message):
+
+    while True:
+        price = input(message)
+
+        num = price.split('.', 1)
+        isFloatFlag = True
+
+        for i in num: #this checks if all the elements of the list are ints
+
+            if not i.isdigit(): 
+                isFloatFlag = False
+
+        if isFloatFlag:
+            
+            price = float (price)
+            break
+
+        else:
+            print("Not a decimal input. Re-enter input.")
+
+    return price
+
+#################################################################### modify csv
+
+def add_product(inventory_items):
+    '''Prompts the user to enter new product details (ID, name, category, price, reorder level), makes sure all input are valid;
+    creates a new Product object, and appends it to the product list. (DOESN"T SAVED TO FILE)'''
+    
+
+    id = input("Enter product ID: ")
+    name = input("Enter product name: ")
+
+    
+    while True:
+        
+        category_index = checkInt("Enter category index: ")
+
+        if category_index >= 0 and category_index <= 9:
+            break
+        else:
+            print("Number must be between 0-9. Re-enter input.")
+        
+
+    quantity = checkInt("Enter quantity: ")
+
+    price = checkPrice("Enter price: ")
+
+    reorder_level = checkInt("Enter reorder_level: ")
+
+    newItem = product.Inventory_Product(id, name, category_index, quantity, price, reorder_level)
+
+    inventory_items.append(newItem)
+
+    return inventory_items
+
+def remove_product(inventory_items):
+    '''Prompts the user for a product ID,
+    searches for the product in the list, and removes it if found. 
+    Displays a message if the product does not exist.'''
+
+    product_id = input ("Enter the product's ID: ")
+
+    product_id = product_id.lower()
+    matches = []
+
+    for item in inventory_items:
+
+        if item.get_product_id().lower() == product_id:
+            matches.append(item)
+
+    if matches:
+
+        inventory_items.remove(matches[0])
+        print(f"Product {matches[0].get_name()} has been removed.")
+
+    else:
+        print("No matching ID")
+
+    return inventory_items
+
+
+def edit_product(inventory_items):
+    '''Allows the user to modify existing product details (except quantity)
+        by entering a valid product ID and updating the relevant attributes.'''
+    
+    product_id = input ("Enter the product's ID: ")
+
+    product_id = product_id.lower()
+    matches = []
+
+    for item in inventory_items:
+
+        if item.get_product_id().lower() == product_id:
+            matches.append(item)        
+
+    if matches:
+
+        product = matches[0]
+
+        print(f"Editing: {product.get_name()} (ID: {product.get_product_id()}; Category: {product.get_category_name()} [{product.get_category()}]; Price: {product.get_price()}; Quantity: {product.get_quantity()}; Restock Level: {product.get_reorder_level()})")
+
+        # Prompt for new info
+        wishChanged = input("Change Name? [y/n]: ").lower().strip()
+        if wishChanged == "y":
+            new_name = input("Enter new name: ")
+            product.set_name(new_name)
+
+        wishChanged = input("Change Category? [y/n]: ").lower().strip()
+        if wishChanged == "y":
+            new_category_index = checkInt("Enter new category index: ")
+
+            if new_category_index >= 0 and new_category_index <= 9:
+                product.set_category(new_category_index)
+            else:
+                print("Number must be 0-9, skipping change.")
+
+        wishChanged = input("Change Price? [y/n]: ").lower().strip()
+        if wishChanged == "y":
+            new_price = checkPrice("Enter new price: ")
+            product.set_price(new_price)
+
+        wishChanged = input("Change Reorder Level? [y/n]: ").lower().strip()
+        if wishChanged == "y":
+            new_reorder = checkInt(f"Enter new reorder level [{product.get_reorder_level()}]: ")
+            product.set_reorder_level(new_reorder)
+
+        print("Item has been Updated")
+
+    else:
+        print("No matching ID")
+
+
+def sell_product(inventory_items):
+    '''Prompts the user for a product ID and quantity to sell. 
+    If enough stock exists, reduces the quantity and confirms the sale; 
+    otherwise, displays an error message.'''
+    
+    
+    product_id = input ("Enter the product's ID: ")
+
+    product_id = product_id.lower()
+    matches = []
+
+    for item in inventory_items:
+
+        if item.get_product_id().lower() == product_id:
+            matches.append(item)        
+
+    if matches:
+
+        sell_quantity = checkInt("Enter the amount to sell: ")
+
+        can_sell = matches[0].sell(sell_quantity)
+
+        if can_sell:
+
+            print(f"{matches[0].get_name()} has sold {sell_quantity} stock")
+        
+        else:
+            print("Can't sell, stock under the desired amount.")
+    else:
+        print("No matching ID")
+
+
+def restock_product(inventory_items):
+    '''Prompts the user for a product ID and amount to restock. 
+    Increases the product's quantity by the specified amount.'''
+    
+    product_id = input ("Enter the product's ID: ")
+
+    product_id = product_id.lower()
+    matches = []
+
+    for item in inventory_items:
+
+        if item.get_product_id().lower() == product_id:
+            matches.append(item)
+
+    if matches:
+        product = matches[0]
+
+        restock_amount = checkInt("Enter the amount to sell: ")
+
+        product.restock(restock_amount) 
+
+        print(f"{product.get_name()}'s quantity is now at {product.get_quantity()}")
+
+    else:
+            print("No matching ID")
+
+########################################################## Reports
+
+def low_stock_report(inventory_items):
+    '''Scans all products and displays those with quantity less than or equal to their reorder level. Used to identify items that need restocking.vel'''
+    matches = []
+
+    for item in inventory_items:
+
+        if item.needs_restock():
+            matches.append(item)
+
+    if matches:
+
+        print_products(matches)
+
+    else:
+        print("Items are above restock rate")
+
 
 def search_product(inventory_items, term):
     '''Takes user's entered name, 
@@ -172,7 +371,7 @@ def print_products(matches):
     print("Found the following:")
     for item in matches:
 
-        print(f"- {item.get_name()} (ID: {item.get_product_id()}; Category: {item.get_category_name()}; Price: {item.get_price()}; Quantity: {item.get_quantity()}); Restock Level: {item.get_reorder_level()}")
+        print(f"- {item.get_name()} (ID: {item.get_product_id()}; Category: {item.get_category_name()}; Price: {item.get_price()}; Quantity: {item.get_quantity()}; Restock Level: {item.get_reorder_level()})")
 
 #############################################################
 
@@ -194,16 +393,16 @@ def main():
             search_product(inventory_items, term)
 
         elif choice == "2": #add products
-            add_product(inventory_items)
+            inventory_items = add_product(inventory_items)
             
         elif choice == "3": #remove products
-            remove_product(inventory_items)
+            inventory_items = remove_product(inventory_items)
 
         elif choice == "4": #edit product
             edit_product(inventory_items)
 
         elif choice == "5": #sell product
-            sell_product()
+            sell_product(inventory_items)
 
         elif choice == "6": #restock products
             restock_product(inventory_items)
