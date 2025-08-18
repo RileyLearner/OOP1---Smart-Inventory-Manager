@@ -12,22 +12,38 @@ into objects uses "product.py"; the object structure is:
 '''Made by Riley; August 17th, 2025'''
 
 import os
+import product
 
 ################################################################################
 
-def load_products(filename):
-    '''Reads .csv file, converts into product obj. Returns all objects in list'''
+def load_products(filePath):
+    '''Reads .csv file, converts into lines in object, appends to list. Returns all objects in list'''
 
-    # store_products = []
+    store_products = []
 
-    # with open(filename) as file:
-    #     print(file)
+    with open(filePath) as file:
 
-    # return store_products
+        for item in file:
+            print(item)
+            item_traits = item.split(",")
+
+            id = item_traits[0]
+            name = item_traits[1]
+            category_index = item_traits[2]
+            quantity = item_traits[3]
+            price = item_traits[4]
+            reorder_level =item_traits[5]
+
+            new_item = product.Inventory_Product(id, name, category_index, quantity, price, reorder_level)
+            store_products.append(new_item)
+
+        print(store_products)
+
+    return store_products
     
 
 def save_products(filename, products):
-    '''Opens file in write mode, writes each product as line in CSV format.'''
+    '''Opens file in write mode, writes all changes to products in CSV file.'''
     pass
 
 ################################################################################
@@ -37,6 +53,7 @@ def print_menu():
     print("\nInventory Management System")
     print("1. List All Products")
     print("2. Search for Product Name")
+    print("2. Search for Product ID")
     print("3. Add Product")
     print("4. Remove Product")
     print("5. Sell Product")
@@ -61,13 +78,13 @@ def sell_product(products):
 def restock_product(products):
     pass
 
+def low_stock_report(products):
+    pass
+
 ############################################################
 
 def search_product(products, term):
     ''''''
-    pass
-
-def low_stock_report(products):
     pass
 
 def inventory_summary(products):
@@ -84,7 +101,10 @@ def product_index(products):
 def main():
 
     fileName = "inventory.csv"
-    products = load_products(fileName)
+    base_dir = os.path.dirname(__file__)  
+
+    csvPath = os.path.join(base_dir, fileName)
+    products = load_products(csvPath)
 
     while True:
         print_menu()

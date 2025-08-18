@@ -5,7 +5,7 @@ it's inventory status in a store-front'''
 
 '''Made by Riley; August 17th, 2025'''
 
-class Product:
+class Inventory_Product:
 
     def __init__(self, product_id, name, category_index, quantity, price, reorder_level):
         '''Initializes object. Example: Product("A001", "TV", 0, 5, 299.99, 2)'''
