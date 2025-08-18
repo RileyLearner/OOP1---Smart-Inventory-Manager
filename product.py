@@ -17,15 +17,6 @@ class Inventory_Product:
         self.__price = float (price)
         self.__reorder_level = int (reorder_level)
 
-    def get_category_name(self):
-        '''uses list to map int to its category_name'''
-
-        categories_list =  ['Electronics', 'Clothing', 'Home', 'Grocery', 'Books', 'Toys', 'Sports', 'Beauty', 'Automotive', 'Others']
-
-        category = categories_list[self.__category_index]
-
-        return category
-
     def needs_restock(self):
         '''checks stock level, if less then or equal reorder_level, return True'''
         
@@ -48,6 +39,35 @@ class Inventory_Product:
             return True
         else:
             return False
+        
+    #getters
+
+    def get_category_name(self):
+        '''uses list to map int to its category_name'''
+
+        categories_list =  ['Electronics', 'Clothing', 'Home', 'Grocery', 'Books', 'Toys', 'Sports', 'Beauty', 'Automotive', 'Others']
+
+        category = categories_list[self.__category_index]
+
+        return category
+    
+    def get_product_id(self):
+        return self.__product_id
+    
+    def get_name(self):
+        return self.__name
+    
+    def get_category(self):
+        return self.__category_index
+    
+    def get_price(self):
+        return self.__price
+    
+    def get_quantity(self):
+        return self.__quantity
+    
+    def get_reorder_level(self):
+        return self.__reorder_level
 
     #setters
 
