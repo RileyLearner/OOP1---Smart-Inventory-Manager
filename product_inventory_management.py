@@ -9,7 +9,7 @@ This tool will be able to:
 into objects uses "product.py"; the object structure is: 
 "ID,Name,Category Index,Quantity,Price,Reorder Level" '''
 
-'''Made by Riley; August 17th, 2025'''
+'''Made by Riley; August 18th, 2025'''
 
 import os
 import product
@@ -45,8 +45,13 @@ def load_products(filePath):
 def save_products(filename, products):
     '''Opens file in write mode, writes all changes to products in CSV file.'''
 
+    with open(filename, "w") as file:
 
-    pass
+        file.write("ID,Name,Category Index,Quantity,Price,Reorder Level\n")
+
+        for product_item in products:
+            row = f"{product_item.get_product_id()},{product_item.get_name()},{product_item.get_category()},{product_item.get_quantity()},{product_item.get_price()},{product_item.get_reorder_level()}\n"
+            file.write(row)
 
 ################################################################################
 
@@ -70,22 +75,26 @@ def print_menu():
 
 def checkInt(message):
 
-    while True:
+    inputNumberFlag = True
+
+    while inputNumberFlag:
         num = input(message)
 
         if num.isdigit():
 
             num = int (num)
-            break
+            inputNumberFlag = False
 
         else:
-            print("Not a number. Re-enter input.")
+            print("Not a valid number. Re-enter input.")
 
     return num
 
 def checkPrice(message):
 
-    while True:
+    inputNumberFlag = True
+
+    while inputNumberFlag:
         price = input(message)
 
         num = price.split('.', 1)
@@ -99,7 +108,7 @@ def checkPrice(message):
         if isFloatFlag:
             
             price = float (price)
-            break
+            inputNumberFlag = False
 
         else:
             print("Not a decimal input. Re-enter input.")
@@ -116,13 +125,14 @@ def add_product(inventory_items):
     id = input("Enter product ID: ")
     name = input("Enter product name: ")
 
+    needIndexFlag = True
     
-    while True:
+    while needIndexFlag:
         
         category_index = checkInt("Enter category index: ")
 
         if category_index >= 0 and category_index <= 9:
-            break
+            needIndexFlag = False
         else:
             print("Number must be between 0-9. Re-enter input.")
         
@@ -234,16 +244,20 @@ def sell_product(inventory_items):
 
     if matches:
 
-        sell_quantity = checkInt("Enter the amount to sell: ")
+        needSellAmount = True
 
-        can_sell = matches[0].sell(sell_quantity)
+        while needSellAmount:
+            sell_quantity = checkInt("Enter the amount to sell: ")
 
-        if can_sell:
+            can_sell = matches[0].sell(sell_quantity)
 
-            print(f"{matches[0].get_name()} has sold {sell_quantity} stock")
-        
-        else:
-            print("Can't sell, stock under the desired amount.")
+            if can_sell:
+
+                print(f"{matches[0].get_name()} has sold {sell_quantity} stock; Remaining Stock: {matches[0].get_quantity()}")
+                needSellAmount = False
+            
+            else:
+                print("Can't sell, stock under the desired amount.")
     else:
         print("No matching ID")
 
@@ -265,7 +279,7 @@ def restock_product(inventory_items):
     if matches:
         product = matches[0]
 
-        restock_amount = checkInt("Enter the amount to sell: ")
+        restock_amount = checkInt("Enter the amount to restock: ")
 
         product.restock(restock_amount) 
 
@@ -290,7 +304,7 @@ def low_stock_report(inventory_items):
         print_products(matches)
 
     else:
-        print("Items are above restock rate")
+        print("All items are above restock levels")
 
 
 def search_product(inventory_items, term):
@@ -382,8 +396,9 @@ def main():
 
     csvPath = os.path.join(base_dir, fileName)
     inventory_items = load_products(csvPath)
+    workingFlag = True
 
-    while True:
+    while workingFlag:
         print_menu()
         choice = input("Enter choice: ")
         print()
@@ -422,13 +437,11 @@ def main():
             product_index(inventory_items, id)
 
         elif choice == "0": #save changes to .csv file, then ends program
-            save_products(fileName, inventory_items)
+            save_products(csvPath, inventory_items)
             print('File saved, ending program.')
-            break
+            workingFlag = False
 
         else:
             print("Invalid input")
 
-
-if True:
-    main()
+main()

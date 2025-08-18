@@ -3,7 +3,7 @@ it's inventory status in a store-front'''
 
 '''This file is used to in "product_inventory_management.py" to format a .csv (excel) file into "class Product" inventory items'''
 
-'''Made by Riley; August 17th, 2025'''
+'''Made by Riley; August 18th, 2025'''
 
 class Inventory_Product:
 
